@@ -1,6 +1,4 @@
-"use client";
-
-import dynamic from "next/dynamic";
+import { useState, lazy, Suspense } from "react";
 import FloatingBackground from "@/components/FloatingBackground";
 import HeroSection from "@/components/HeroSection";
 import LoveLetter from "@/components/LoveLetter";
@@ -12,11 +10,9 @@ import FinalMessage from "@/components/FinalMessage";
 import MusicPlayer from "@/components/MusicPlayer";
 import IntroOverlay from "@/components/IntroOverlay";
 import GirlSilhouette from "@/components/GirlSilhouette";
-import { useState } from "react";
 
-const ConfettiEffect = dynamic(() => import("@/components/ConfettiEffect"), {
-  ssr: false,
-});
+// Lazy load ConfettiEffect to match the dynamic import behavior
+const ConfettiEffect = lazy(() => import("@/components/ConfettiEffect"));
 
 const NAV_LINKS = [
   { id: "hero", label: "Home 🏠" },
@@ -75,7 +71,7 @@ function NavBar() {
   );
 }
 
-export default function Home() {
+export default function App() {
   const [hasEntered, setHasEntered] = useState(false);
 
   return (
@@ -88,7 +84,11 @@ export default function Home() {
       <GirlSilhouette />
 
       {/* Confetti on load */}
-      {hasEntered && <ConfettiEffect />}
+      {hasEntered && (
+        <Suspense fallback={null}>
+          <ConfettiEffect />
+        </Suspense>
+      )}
 
       {/* Navigation */}
       <NavBar />

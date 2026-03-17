@@ -1,14 +1,13 @@
-"use client";
+
 
 import { useState, useRef, useEffect } from "react";
-import { Music, Music2, Volume2, VolumeX } from "lucide-react";
+import { Music, Volume2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getAssetPath } from "@/lib/utils";
 
 export default function MusicPlayer({ autoPlay = false }: { autoPlay?: boolean }) {
     const audioRef = useRef<HTMLAudioElement | null>(null);
     const [isPlaying, setIsPlaying] = useState(false);
-    const [isMuted, setIsMuted] = useState(false);
     const [showHint, setShowHint] = useState(false);
 
     const MUSIC_URL = getAssetPath("/audio/birthday-song.mp3");
