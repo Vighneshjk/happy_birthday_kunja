@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { getAssetPath } from "@/lib/utils";
 
 const MEMORIES_SLIDES = [
     {
@@ -126,7 +127,7 @@ export default function MemoriesSection() {
                             style={{ height: "clamp(200px, 40vh, 320px)", border: `1px solid ${slide.color}40` }}
                         >
                             <img
-                                src={slide.photo}
+                                src={getAssetPath(slide.photo)}
                                 alt={slide.title}
                                 className="w-full h-full object-cover"
                                 style={{ filter: "brightness(0.9) saturate(1.2)" }}
