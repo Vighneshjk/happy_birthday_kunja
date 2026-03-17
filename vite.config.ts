@@ -8,8 +8,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  // Use relative base path to ensure the site works on any domain or subfolder
-  base: './',
+  // Setting base to the repository name for reliable GitHub Pages hosting
+  base: '/for_my_kunja/',
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
