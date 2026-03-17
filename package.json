@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://nvcreation7573-cell.github.io/for_my_kunja/",
+  "homepage": "https://Vighneshjk.github.io/happy_birthday_kunja/",
   "scripts": {
     "dev": "vite",
     "predeploy": "npm run build",
