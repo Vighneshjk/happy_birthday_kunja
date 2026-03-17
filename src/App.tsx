@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense } from "react";
+import { useState, Suspense } from "react";
 import FloatingBackground from "@/components/FloatingBackground";
 import HeroSection from "@/components/HeroSection";
 import LoveLetter from "@/components/LoveLetter";
@@ -10,9 +10,7 @@ import FinalMessage from "@/components/FinalMessage";
 import MusicPlayer from "@/components/MusicPlayer";
 import IntroOverlay from "@/components/IntroOverlay";
 import GirlSilhouette from "@/components/GirlSilhouette";
-
-// Lazy load ConfettiEffect to match the dynamic import behavior
-const ConfettiEffect = lazy(() => import("@/components/ConfettiEffect"));
+import ConfettiEffect from "@/components/ConfettiEffect";
 
 const NAV_LINKS = [
   { id: "hero", label: "Home 🏠" },
@@ -51,13 +49,13 @@ function NavBar() {
               color: "#ffb3d1",
               background: "transparent",
             }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,107,157,0.15)";
-              (e.currentTarget as HTMLButtonElement).style.color = "#ff6b9d";
+            onMouseEnter={(e: any) => {
+              (e.currentTarget).style.background = "rgba(255,107,157,0.15)";
+              (e.currentTarget).style.color = "#ff6b9d";
             }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.background = "transparent";
-              (e.currentTarget as HTMLButtonElement).style.color = "#ffb3d1";
+            onMouseLeave={(e: any) => {
+              (e.currentTarget).style.background = "transparent";
+              (e.currentTarget).style.color = "#ffb3d1";
             }}
           >
             {link.label}
