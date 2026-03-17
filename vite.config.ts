@@ -8,8 +8,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  // Setting base to the repository name for reliable GitHub Pages hosting
-  base: '/for_my_kunja/',
+  // Set to '/' because nvcreation7573-cell.github.io is a root domain repository
+  base: '/',
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
